@@ -122,7 +122,10 @@ namespace Coffee.SymbolicLinker
                 if (p.ExitCode == 0)
                 {
                     Debug.Log($"[SymbolicLink] Create: {to} -> {from}");
-                    AssetDatabase.ImportAsset(from, ImportAssetOptions.ImportRecursive);
+                    EditorApplication.delayCall += () =>
+                    {
+                        AssetDatabase.ImportAsset(from, ImportAssetOptions.ImportRecursive);
+                    };
                 }
                 else
                 {
